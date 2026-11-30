@@ -56,6 +56,22 @@ export const projects = [
   },
 ]
 
+export const experience = [
+  {
+    role: 'Media Manager & Developer',
+    company: 'Innobiz',
+    url: 'https://web.facebook.com/innobiz2026',
+    duration: '5 months',
+    type: 'Media · Development',
+    points: [
+      'Managed social media and media content for the brand',
+      'Developed and maintained web projects',
+      'Planned, edited and published video content',
+    ],
+    tags: ['Social media', 'Web development', 'Video editing'],
+  },
+]
+
 export const services = [
   {
     title: 'Web Development',

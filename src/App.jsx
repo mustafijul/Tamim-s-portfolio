@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, stats, projects, services, skills, education } from './data.js'
+import { profile, stats, projects, experience, services, skills, education } from './data.js'
 
 const NAV = [
   ['work', 'Work'],
+  ['experience', 'Experience'],
   ['services', 'Services'],
   ['skills', 'Skills'],
   ['about', 'About'],
@@ -394,6 +395,46 @@ function Work() {
   )
 }
 
+function Experience() {
+  return (
+    <section className="band band--alt" id="experience">
+      <Reveal className="head">
+        <div>
+          <p className="kicker">Career</p>
+          <h2>Experience</h2>
+        </div>
+        <p>Hands-on work across media and development.</p>
+      </Reveal>
+      <ol className="xp">
+        {experience.map((x, i) => (
+          <Reveal as="li" className="xp__item" key={x.company + x.role} delay={i * 120}>
+            <span className="xp__dot" aria-hidden="true" />
+            <div className="xp__card">
+              <div className="xp__top">
+                <div>
+                  <h3>{x.role}</h3>
+                  <p className="xp__co">
+                    {x.url ? (
+                      <a href={x.url} target="_blank" rel="noreferrer">{x.company} <span aria-hidden="true">↗</span></a>
+                    ) : x.company}
+                  </p>
+                </div>
+                <span className="xp__time">{x.duration}</span>
+              </div>
+              <ul className="xp__points">
+                {x.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+              <ul className="stack">
+                {x.tags.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
 const ICONS = {
   'Web Development': (
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="30" rx="5" /><path d="M18 19l-5 5 5 5M30 19l5 5-5 5M26 17l-4 14" /></svg>
@@ -408,7 +449,7 @@ const ICONS = {
 
 function Services() {
   return (
-    <section className="band band--alt" id="services">
+    <section className="band" id="services">
       <Reveal className="head">
         <div>
           <p className="kicker">Services</p>
@@ -440,7 +481,7 @@ function Process() {
     ['Grow', 'Optional: content, social media and video to bring people to what we built.'],
   ]
   return (
-    <section className="band" aria-labelledby="process-title">
+    <section className="band band--alt" aria-labelledby="process-title">
       <Reveal className="head">
         <div>
           <p className="kicker">Process</p>
@@ -465,7 +506,7 @@ function Skills() {
   const [active, setActive] = useState('All')
   const shown = active === 'All' ? skills : skills.filter((s) => s.group === active)
   return (
-    <section className="band band--alt" id="skills">
+    <section className="band" id="skills">
       <Reveal className="head">
         <div>
           <p className="kicker">Toolkit</p>
@@ -491,7 +532,7 @@ function Skills() {
 
 function About() {
   return (
-    <section className="band about" id="about">
+    <section className="band band--alt about" id="about">
       <Reveal>
         <p className="kicker">About</p>
         <h2>About me</h2>
@@ -587,6 +628,7 @@ export default function App() {
         <Ribbon />
         <Stats />
         <Work />
+        <Experience />
         <Services />
         <Process />
         <Skills />

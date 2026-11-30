@@ -61,7 +61,7 @@ p { margin: 0 }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none }
 .logo__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--red); color: #fff }
 .nav__links { display: flex; gap: 4px }
-.nav__links a { padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--muted) }
+.nav__links a { padding: 10px 12px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--muted) }
 .nav__links a:hover { color: var(--ink); background: var(--bg-alt) }
 .icon-btn.nav__toggle { display: none; position: relative }
 .burger, .burger::before, .burger::after { position: absolute; left: 12px; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s }
@@ -217,11 +217,6 @@ p { margin: 0 }
   .projects, .services { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
 }
 @media (max-width: 720px) {
-  .icon-btn.nav__toggle { display: grid }
-  .nav__cta { display: none }
-  .nav__links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 8px max(5vw, 18px) 16px; background: var(--bg); border-bottom: 1px solid var(--line); display: none }
-  .nav__links.is-open { display: flex }
-  .nav__links a { padding: 14px }
   .projects, .services { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 480px) {
@@ -349,6 +344,25 @@ p { margin: 0 }
 .contact { position: relative; overflow: hidden; isolation: isolate }
 .contact__glow { position: absolute; z-index: -1; inset: -40%; background: radial-gradient(closest-side, rgb(255 255 255 / .22), transparent 70%); animation: float 16s ease-in-out infinite }
 
+/* experience */
+.xp { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; max-width: 860px }
+.xp::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--red), var(--blue)); border-radius: 2px }
+.xp__item { position: relative }
+.xp__item + .xp__item { margin-top: 24px }
+.xp__dot { position: absolute; left: -28px; top: 26px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 4px solid var(--red) }
+.xp__dot::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--red); opacity: 0; animation: ring 2.4s ease-out infinite }
+@keyframes ring { 0% { transform: scale(.6); opacity: .7 } 100% { transform: scale(1.4); opacity: 0 } }
+.xp__card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .3s }
+.xp__card:hover { transform: translateX(6px); box-shadow: var(--shadow) }
+.xp__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px 16px }
+.xp__co { margin-top: 6px; font-weight: 700; color: var(--red) }
+.xp__co a { text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s }
+.xp__co a:hover { border-color: currentColor }
+.xp__time { white-space: nowrap; padding: 6px 14px; border-radius: 999px; background: var(--bg-alt); font-weight: 700; font-size: 14px }
+.xp__points { margin: 16px 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 15px }
+.xp__points li { display: flex; gap: 10px; align-items: baseline }
+.xp__points li::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 2px; background: var(--blue); rotate: 45deg; transform: translateY(-2px) }
+
 /* footer */
 .footer { padding: 36px max(5vw, 18px) 28px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted) }
 .footer__inner { max-width: 1200px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px }
@@ -369,3 +383,12 @@ p { margin: 0 }
 @media (max-width: 480px) {
   .process { grid-template-columns: minmax(0, 1fr) }
 }
+
+@media (max-width: 960px) {
+  .icon-btn.nav__toggle { display: grid }
+  .nav__cta { display: none }
+  .nav__links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 8px max(5vw, 18px) 16px; background: var(--bg); border-bottom: 1px solid var(--line); display: none }
+  .nav__links.is-open { display: flex }
+  .nav__links a { padding: 14px }
+}
+.btn { white-space: nowrap }
