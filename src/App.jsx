@@ -151,19 +151,15 @@ function Work() {
         <p>Real websites, live on the web. Click any card to visit.</p>
       </div>
       <div className="projects">
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <a className="project" key={p.title} href={p.url} target="_blank" rel="noreferrer" style={{ '--c': p.color }}>
             <div className="browser" aria-hidden="true">
               <div className="browser__bar">
                 <i /><i /><i />
                 <span>{p.host}</span>
               </div>
-              <div className="browser__body">
-                <span className="browser__title">{p.title}</span>
-                <span className="browser__line" />
-                <span className="browser__line browser__line--short" />
-                <span className="browser__btn" />
-                <span className="browser__shape" data-v={i % 3} />
+              <div className="browser__shot">
+                <img src={p.image} alt={p.title + ' website homepage'} loading="lazy" width="1000" height="467" />
               </div>
             </div>
             <div className="project__info">
