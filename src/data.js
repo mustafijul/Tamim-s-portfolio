@@ -27,8 +27,8 @@ export const projects = [
   {
     title: 'NikahLife',
     tag: 'Matrimony platform',
-    url: 'https://nikahlife-three.vercel.app/',
-    host: 'nikahlife-three.vercel.app',
+    url: 'https://nikah-life.vercel.app/',
+    host: 'nikah-life.vercel.app',
     image: 'projects/nikahlife.jpg',
     desc: 'A halal matrimony platform where every biodata is phone-verified and all communication goes through the guardian. Bangla/English, dark mode, free biodata creation.',
     stack: ['React', 'Bilingual', 'Dark mode'],
