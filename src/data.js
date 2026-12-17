@@ -37,8 +37,8 @@ export const projects = [
   {
     title: 'FumeHaat',
     tag: 'E-commerce',
-    url: 'https://fumehaat.vercel.app/',
-    host: 'fumehaat.vercel.app',
+    url: 'https://www.fumehaat.com/',
+    host: 'fumehaat.com',
     image: 'projects/fumehaat.jpg',
     desc: 'A Bangla attar and perfume store with a product hero slider, wishlist, cart, bundle offers, a scent quiz and WhatsApp ordering.',
     stack: ['Next.js', 'Cart & wishlist', 'WhatsApp orders'],
